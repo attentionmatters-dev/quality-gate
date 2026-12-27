@@ -10,11 +10,12 @@ Status: **open** (being tested), **confirmed**, **refuted**, **withdrawn** (coul
 
 ## Register
 
-### P1 — <effect in one line>
+### P1 — One gate costs less than copies
 
 | | |
 | --- | --- |
-| **Statement** | <the effect the product is meant to have> |
-| **Evidence and review point** | <what shows the effect; when and at which threshold it is reviewed> |
+| **Statement** | An improvement of the gate reaches every project with one change and one automatic pull request per project. |
+| **Evidence and review point** | The first three releases after the rollout: adopted in all projects within two weeks, without manual changes in the projects. |
 | **Status** | Open |
 | **Result** | — |
+

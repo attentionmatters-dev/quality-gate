@@ -2,7 +2,7 @@
 
 quality-gate uses the shared building blocks of the Attention Matters software factory (private repository attentionmatters-dev/Attention-Matters, ADR-0001). Set up from the project template on 2026-12-27. This list records each building block and whether it still matches the factory. Check it before changing a building block listed here, and update it in the same pull request.
 
-**Status:** *same* (identical to the factory), *adapted* (same principle, project-specific content), *diverging* (deliberately different), *pending* (not built yet).
+**Status:** *same* (identical to the factory), *adapted* (same principle, project-specific content), *diverging* (deliberately different), *origin* (this repository is the reference).
 
 | Building block | Files | Status | Reason for deviation |
 | --- | --- | --- | --- |
@@ -12,17 +12,15 @@ quality-gate uses the shared building blocks of the Attention Matters software f
 | Workflow, Ready and Done | `CONTRIBUTING.md`, `.github/pull_request_template.md` | same | – |
 | Documentation standard | `docs/README.md` and folder structure | same | – |
 | Threat model | `docs/architecture/threat-model.md` | same | – |
-| Quality goals | `docs/development/quality.md` | pending | Goals follow the first stories. |
+| Quality goals | `docs/development/quality.md` | same | – |
 | Single check entry point | `tools/check.sh` | same | – |
-| Commit hygiene, pull request title check | `tools/check_commit_hygiene.py`, `tools/check_pr_title.py`, `.github/workflows/ci.yml` | same | – |
+| Commit hygiene, pull request title check | `checks/check_commit_hygiene.py`, `checks/check_pr_title.py`, `commit-hygiene/` | origin | Reference implementation, with tests. |
 | Removal of tool attribution | `tools/strip_attribution.py`, `.github/workflows/strip-attribution.yml` | same | – |
-| Actions pinned to commit SHAs, minimal permissions | `tools/check_action_pins.py` | same | – |
-| File size at most 300 lines | `tools/check_file_size.py` | same | – |
+| Actions pinned to commit SHAs, minimal permissions | `checks/check_action_pins.py` | origin | Reference implementation, with tests. |
+| Quality gate | `gate.sh`, `action.yml`, `checks/`, `client/gate.sh` | origin | Factory ADR-0012. |
 | Secret scan | `.github/workflows/ci.yml`, job *Secret scan* | same | – |
 | Keys and tokens: avoid, cut, date, list | `CLAUDE.md` | same | – |
-| Dependency updates | `.github/dependabot.yml` | same | GitHub Actions only until the project has dependencies. |
+| Dependency updates | `.github/dependabot.yml` | same | – |
 | Branch protection | `.github/rulesets/protect-main.json` | same | Imported by the owner in the repository settings. |
-| Platform contract | fruehlux `docs/platform-contract.md` | pending | Only if the project runs on fruehlux. |
-| Evaluation as a gate | – | pending | Only for projects with prompts, knowledge or models. |
 
-The scripts in `tools/` have their reference implementation and tests in fruehlux.
+The scripts in `tools/` have their reference implementation in fruehlux; their tests run here too.

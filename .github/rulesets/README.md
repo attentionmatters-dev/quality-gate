@@ -1,6 +1,6 @@
 # Repository rulesets
 
-`protect-main.json` protects the default branch: no deletion, no force push, every change through a pull request (no approval required, the owner merges), squash merges only, and the CI checks *Checks*, *Commit hygiene* and *Secret scan* must pass.
+`protect-main.json` protects the default branch: no deletion, no force push, every change through a pull request (no approval required, the owner merges), squash merges only, and the CI checks *Checks*, *Commit hygiene* and *Secret scan* must pass. CodeQL blocks new findings of severity high or critical.
 
 GitHub does not apply this file automatically. To apply it to a repository:
 

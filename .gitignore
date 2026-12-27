@@ -16,3 +16,7 @@ __pycache__/
 # Scratch files
 tmp/
 *.log
+coverage.xml
+.coverage
+.mypy_cache/
+.ruff_cache/

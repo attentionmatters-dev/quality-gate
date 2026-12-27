@@ -1,0 +1,2 @@
+# Functions above the complexity limit from before the gate: path::function value  # reason
+tools/public_write_guard.py::_invocation 13  # shell parser, shared building block from fruehlux

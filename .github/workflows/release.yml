@@ -1,0 +1,39 @@
+name: Release
+
+# Publishes the version of pyproject.toml when it is new on main. Projects pin
+# the commit of a release; Dependabot proposes the next one to them. A published
+# version is never moved.
+
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish the version if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(sed -nE 's/^version = "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' pyproject.toml)"
+          if [ "$version" = "v" ]; then
+            echo "::error::pyproject.toml has no version of the form 1.2.3"
+            exit 1
+          fi
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version is already published."
+            exit 0
+          fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --generate-notes
