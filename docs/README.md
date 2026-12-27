@@ -13,3 +13,4 @@
 | [architecture/adr/template.md](architecture/adr/template.md) | Reference | Template for new ADRs, one page |
 | [architecture/threat-model.md](architecture/threat-model.md) | Reference | Threat model |
 | [development/quality.md](development/quality.md) | Reference | Quality goals |
+| [product/ai-act.md](product/ai-act.md) | Reference | AI Act classification |

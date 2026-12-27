@@ -8,8 +8,8 @@ Checks every commit in a git revision range:
 
 Output contains commit hashes and rule names only, never message content.
 
-Usage: ``python tools/check_commit_hygiene.py <revision-range>``
-or, as commit-msg hook: ``python tools/check_commit_hygiene.py --message-file <path>``
+Usage: ``python checks/check_commit_hygiene.py <revision-range>``
+or, as commit-msg hook: ``python checks/check_commit_hygiene.py --message-file <path>``
 """
 
 from __future__ import annotations
@@ -20,7 +20,13 @@ import sys
 from dataclasses import dataclass
 
 CO_AUTHOR = re.compile(r"^\s*co-authored-by:(.*)$", re.IGNORECASE | re.MULTILINE)
-ALLOWED_CO_AUTHORS = ("dependabot[bot]", "github-actions[bot]")
+# GitHub adds these itself when it squash-merges a pull request of a bot.
+ALLOWED_CO_AUTHORS = (
+    "dependabot[bot]",
+    "github-actions[bot]",
+    "fruehlux-bot[bot]",
+    "am-sites-bot[bot]",
+)
 
 FORBIDDEN_MESSAGE_PATTERNS: dict[str, re.Pattern[str]] = {
     "generated-with footer": re.compile(r"^\W*generated with\b", re.IGNORECASE | re.MULTILINE),

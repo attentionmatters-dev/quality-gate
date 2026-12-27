@@ -1,9 +1,19 @@
 # Weekly dependency updates, one grouped pull request per ecosystem
 # (fruehlux ADR-0016). GitHub Actions are pinned to commit SHAs; Dependabot
-# updates the SHA and the version comment together. Further ecosystems join
-# once the repository has dependencies.
+# updates the SHA and the version comment together. The binary tools in
+# tool-versions.env are updated by hand.
 version: 2
 updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    groups:
+      python:
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
