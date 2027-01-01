@@ -18,6 +18,7 @@ quality-gate uses the shared building blocks of the Attention Matters software f
 | Removal of tool attribution | `tools/strip_attribution.py`, `.github/workflows/strip-attribution.yml` | same | – |
 | Actions pinned to commit SHAs, minimal permissions | `checks/check_action_pins.py` | origin | Reference implementation, with tests. |
 | Quality gate | `gate.sh`, `action.yml`, `checks/`, `client/gate.sh` | origin | Factory ADR-0012. |
+| Public security rating | `.github/workflows/scorecard.yml`, badge in `README.md` | origin | OpenSSF Scorecard, weekly; public repositories only. |
 | Secret scan | `.github/workflows/ci.yml`, job *Secret scan* | same | – |
 | Keys and tokens: avoid, cut, date, list | `CLAUDE.md` | same | – |
 | Dependency updates | `.github/dependabot.yml` | same | – |

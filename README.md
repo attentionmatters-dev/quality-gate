@@ -1,5 +1,7 @@
 # quality-gate
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/attentionmatters-dev/quality-gate/badge)](https://scorecard.dev/viewer/?uri=github.com/attentionmatters-dev/quality-gate)
+
 The shared quality gate of all Attention Matters projects: checks, thresholds and pinned tools in one place.
 
 What a tool can measure blocks the merge. Every project uses the same gate in a pinned version and receives a new one as a pull request that has to pass its own checks first. An improvement is therefore made once and does not have to be copied from project to project.
